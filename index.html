@@ -1,0 +1,875 @@
+<!-- I want you to know that this was prompt coded via Gemini 4 Carbon -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CDST4101 Exam Prep — Data Structures</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --success: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --radius: 14px;
+      --tap-min: 44px;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: rgba(56, 189, 248, 0.2);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      touch-action: manipulation;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0c4a6e 0%, #1e1b4b 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 1.1rem 1rem;
+    }
+
+    .header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .course-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.3rem;
+    }
+
+    h1 { font-size: 1.32rem; font-weight: 700; }
+    .subtitle { color: #cbd5e1; font-size: 0.86rem; }
+
+    .score-pill {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 0.55rem 0.9rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--success);
+    }
+
+    nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      gap: 0.35rem;
+      padding: 0.55rem 0.85rem;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .nav-inner::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      min-height: var(--tap-min);
+      padding: 0.5rem 0.9rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      color: #fff;
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--accent);
+    }
+
+    main {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 1rem 0.85rem 3.5rem;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.05rem;
+      margin-bottom: 1rem;
+    }
+
+    .card h2 {
+      font-size: 1.08rem;
+      margin-bottom: 0.55rem;
+      color: var(--accent);
+    }
+
+    .card h3 {
+      font-size: 0.95rem;
+      margin: 0.8rem 0 0.35rem;
+      color: #e2e8f0;
+    }
+
+    p { color: #cbd5e1; margin-bottom: 0.65rem; font-size: 0.92rem; }
+
+    ul.exam-list {
+      list-style: none;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    ul.exam-list li {
+      background: var(--surface-2);
+      padding: 0.65rem 0.8rem;
+      border-radius: 10px;
+      border-left: 3px solid var(--accent-2);
+      font-size: 0.9rem;
+    }
+
+    .term { font-weight: 700; color: #fff; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.45rem;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.6rem 0.7rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th { color: var(--accent); background: var(--surface-2); }
+    td { color: #cbd5e1; }
+
+    code, pre { font-family: var(--font-mono); }
+
+    pre {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem;
+      overflow-x: auto;
+      font-size: 0.8rem;
+      color: #e2e8f0;
+      margin: 0.5rem 0;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin: 0.7rem 0;
+    }
+
+    input[type="text"], input[type="number"], select {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      color: var(--text);
+      min-height: var(--tap-min);
+      padding: 0.5rem 0.75rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+
+    button.btn {
+      background: var(--accent);
+      color: #082f49;
+      border: none;
+      font-weight: 700;
+      min-height: var(--tap-min);
+      padding: 0.5rem 0.9rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    button.btn.secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    button.btn.warn { background: var(--warn); color: #1c1917; }
+    button.btn.danger { background: var(--danger); color: #1c1917; }
+
+    .output-box {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem;
+      margin-top: 0.65rem;
+      font-size: 0.89rem;
+      color: #e2e8f0;
+    }
+
+    .highlight-chip {
+      display: inline-block;
+      background: rgba(52, 211, 153, 0.18);
+      border: 1px solid var(--success);
+      color: var(--success);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: 7px;
+      margin: 0.14rem;
+    }
+
+    .stage {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      min-height: 58px;
+      align-items: center;
+      background: #0b1120;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 0.7rem;
+      margin-top: 0.5rem;
+    }
+
+    .dll-node {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.45rem 0.65rem;
+      border-radius: 9px;
+    }
+
+    .ptr-tag {
+      font-size: 0.72rem;
+      background: rgba(15, 23, 42, 0.55);
+      padding: 0.12rem 0.35rem;
+      border-radius: 5px;
+      color: #e0f2fe;
+    }
+
+    .link-arrow {
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    svg.tree-svg {
+      width: 100%;
+      height: 300px;
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 0.45rem;
+    }
+
+    .quiz-q {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 0.45rem;
+      margin-top: 0.55rem;
+    }
+
+    .opt-btn {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      min-height: var(--tap-min);
+      padding: 0.6rem 0.8rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .opt-btn.correct {
+      background: rgba(52, 211, 153, 0.18);
+      border-color: var(--success);
+      color: #a7f3d0;
+    }
+
+    .opt-btn.wrong {
+      background: rgba(248, 113, 113, 0.18);
+      border-color: var(--danger);
+      color: #fecaca;
+    }
+
+    .feedback { margin-top: 0.5rem; font-size: 0.86rem; color: var(--muted); }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.2rem; }
+      svg.tree-svg { height: 345px; }
+      .controls > input,
+      .controls > select,
+      .controls > button.btn,
+      .controls > label {
+        flex: 1 1 auto;
+      }
+      table.mobile-stack thead { display: none; }
+      table.mobile-stack,
+      table.mobile-stack tbody,
+      table.mobile-stack tr,
+      table.mobile-stack td {
+        display: block;
+        width: 100%;
+      }
+      table.mobile-stack tr {
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0.6rem 0.7rem;
+        margin-bottom: 0.55rem;
+      }
+      table.mobile-stack td { border: none; padding: 0.2rem 0; }
+      table.mobile-stack td::before {
+        content: attr(data-label) ": ";
+        font-weight: 700;
+        color: var(--accent);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <span class="course-badge">CDST4101 • Exam-Focused Review</span>
+        <h1>Data Structures Test &amp; Exam Prep</h1>
+        <p class="subtitle">Strictly mapped to Units I–IV of the CDST4101 outline</p>
+      </div>
+      <div class="score-pill" id="quizScorePill">Quiz: 0 / 6</div>
+    </div>
+  </header>
+
+  <nav aria-label="Units">
+    <div class="nav-inner">
+      <button class="tab-btn active" data-tab="u1">Unit I: Principles</button>
+      <button class="tab-btn" data-tab="u2">Unit II: Graphs &amp; Trees</button>
+      <button class="tab-btn" data-tab="u3">Unit III: C++ &amp; Lists</button>
+      <button class="tab-btn" data-tab="u4">Unit IV: File Processing</button>
+      <button class="tab-btn" data-tab="exam">Test Quiz (6 Qs)</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- UNIT I -->
+    <section id="u1" class="panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Must-Know Definitions (Unit I)</h2>
+          <ul class="exam-list">
+            <li><span class="term">Data vs. Information:</span> Raw unorganized facts vs. processed, meaningful data used for decisions.</li>
+            <li><span class="term">Abstraction &amp; Information Hiding:</span> Exposing only essential interface/behavior while hiding internal details.</li>
+            <li><span class="term">Data Encapsulation:</span> Binding data attributes and methods that manipulate them together (e.g., class).</li>
+            <li><span class="term">Abstract Data Type (ADT):</span> Logical specification of data + allowed operations, independent of implementation.</li>
+            <li><span class="term">Data Structure:</span> Concrete physical implementation of an ADT in memory.</li>
+            <li><span class="term">Primitive Types (C++):</span> <code>int</code>, <code>float</code>, <code>double</code>, <code>char</code>, <code>bool</code>.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>Decision Levels &amp; Management (Unit I)</h2>
+          <table class="mobile-stack">
+            <thead>
+              <tr><th>Decision / Level</th><th>Scope</th><th>Test Clue</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Decision / Level"><strong>Strategic</strong></td>
+                <td data-label="Scope">Long-term, top-level direction</td>
+                <td data-label="Test Clue">Multi-year goals, competitive advantage, expansion</td>
+              </tr>
+              <tr>
+                <td data-label="Decision / Level"><strong>Tactical</strong></td>
+                <td data-label="Scope">Medium-term, control &amp; allocation</td>
+                <td data-label="Test Clue">Resource scheduling, budgeting, department plans</td>
+              </tr>
+              <tr>
+                <td data-label="Decision / Level"><strong>Operational</strong></td>
+                <td data-label="Scope">Short-term, daily execution</td>
+                <td data-label="Test Clue">Routine transactions, daily logs, order processing</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIT II -->
+    <section id="u2" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Graph &amp; Tree Terminology (Unit II)</h2>
+          <ul class="exam-list">
+            <li><span class="term">Graph Terms:</span> Vertex/node, edge, <strong>weighted</strong> vs. <strong>unweighted</strong>, <strong>labeled</strong>, <strong>directed</strong> vs. <strong>undirected</strong>, <strong>degree</strong> (edges incident to vertex), <strong>cycle</strong> (closed path), <strong>complete graph</strong> (every distinct pair has an edge).</li>
+            <li><span class="term">Adjacency Matrix vs. List:</span> Matrix = V×V table (1/0 or weight); List = array/list of adjacent neighbors per vertex.</li>
+            <li><span class="term">DFS vs. BFS:</span> DFS goes deep along paths (stack/recursion); BFS visits level-by-level (queue).</li>
+            <li><span class="term">Tree Terms:</span> Root, parent, child, sibling, ancestor, descendant, internal node, leaf, subtree, level, height.</li>
+            <li><span class="term">Full vs. Complete Binary Tree:</span> <strong>Full</strong> = every non-leaf has 2 children (0 or 2 children per node). <strong>Complete</strong> = all levels filled except possibly the last, filled left-to-right.</li>
+            <li><span class="term">BST &amp; Expression Tree:</span> BST has <code>left &lt; root &lt; right</code>. Expression tree has operators in internal nodes, operands at leaves (Pre = prefix, In = infix, Post = postfix).</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>BST Insert / Delete &amp; Traversals</h2>
+          <div class="controls">
+            <input type="number" id="bstInput" placeholder="Key" inputmode="numeric" />
+            <button class="btn" id="bstInsertBtn">Insert</button>
+            <button class="btn danger" id="bstDeleteBtn">Delete</button>
+            <button class="btn secondary" id="bstResetBtn">Reset</button>
+          </div>
+          <svg class="tree-svg" id="bstSvg" viewBox="0 0 600 310" role="img" aria-label="BST Diagram"></svg>
+          <div class="output-box" id="bstTraversals"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Adjacency Matrix vs. Adjacency List Toggle</h2>
+        <p>Sample undirected graph with vertices <code>A, B, C, D</code> and edges <code>(A,B), (A,C), (B,D), (C,D)</code>:</p>
+        <div class="controls">
+          <button class="btn" id="showAdjMatrixBtn">Adjacency Matrix</button>
+          <button class="btn secondary" id="showAdjListBtn">Adjacency List</button>
+          <button class="btn secondary" id="showExprBtn">Expression Tree (A+B)*C</button>
+        </div>
+        <div class="output-box" id="graphRepBox">Tap a button to inspect representation or traversals.</div>
+      </div>
+    </section>
+
+    <!-- UNIT III -->
+    <section id="u3" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Doubly Linked List, Stack &amp; Queue Lab (Unit III)</h2>
+          <p>Covers 1D/2D arrays (<code>int, float, string</code>), stacks, queues, and <strong>singly &amp; doubly linked lists</strong> with <code>traverse, insert, delete, update, sort, retrieve</code>.</p>
+          <div class="controls">
+            <select id="structType" aria-label="Structure Type">
+              <option value="dll">Doubly Linked List (prev / next)</option>
+              <option value="sll">Singly Linked List (next only)</option>
+              <option value="stack">Stack (LIFO)</option>
+              <option value="queue">Queue (FIFO)</option>
+            </select>
+            <input type="text" id="structVal" placeholder="Value" />
+            <button class="btn" id="structInsertBtn">Insert</button>
+            <button class="btn warn" id="structDeleteBtn">Delete</button>
+            <button class="btn secondary" id="structSortBtn">Sort</button>
+          </div>
+          <div class="stage" id="structStage"></div>
+          <div class="output-box" id="structLog">Ready.</div>
+        </div>
+
+        <div class="card">
+          <h2>Doubly Linked List Pointer Logic (C++)</h2>
+          <p>Each node holds <code>prev</code> and <code>next</code> pointers—allowing traversal in both directions and O(1) link re-wiring when node pointers are known.</p>
+          <pre><code>struct DNode {
+    int data;
+    DNode* prev;
+    DNode* next;
+    DNode(int v) : data(v), prev(nullptr), next(nullptr) {}
+};
+
+// Insert new node at front (head)
+void insertFront(DNode*&amp; head, int val) {
+    DNode* n = new DNode(val);
+    n-&gt;next = head;
+    if (head != nullptr) head-&gt;prev = n;
+    head = n;
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIT IV -->
+    <section id="u4" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>File Processing Essentials (Unit IV)</h2>
+          <ul class="exam-list">
+            <li><span class="term">Access Modes:</span> Input (read), Output (write), Input/Output (read &amp; update).</li>
+            <li><span class="term">Fixed vs. Variable Records:</span> Fixed = uniform size (fast offset math, possible padding waste). Variable = size varies (saves space, needs delimiters/length prefix, trickier in-place updates).</li>
+            <li><span class="term">File Organizations:</span> <strong>Sequential</strong> (ordered records), <strong>Relative</strong> (addressed by relative record number/position), <strong>Indexed</strong> (uses an index file/table), <strong>Multi-key</strong> (searchable by multiple fields).</li>
+            <li><span class="term">Addressing &amp; Lookup:</span> <strong>Absolute addressing</strong> (exact physical/base address) vs. <strong>Relative addressing</strong> (offset from start/base); <strong>directory lookup</strong> maps key/name to location; <strong>address calculation</strong> computes record slot/byte address.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>Relative Record Address Calculator</h2>
+          <p>Compute byte offset for fixed-length sequential/relative records:</p>
+          <div class="controls">
+            <label>Base Byte: <input type="number" id="baseByte" value="0" inputmode="numeric" style="width:85px;" /></label>
+            <label>Rec Size (B): <input type="number" id="recBytes" value="32" min="1" inputmode="numeric" style="width:85px;" /></label>
+            <label>Rel. Index: <input type="number" id="relIdx" value="3" min="0" inputmode="numeric" style="width:85px;" /></label>
+            <button class="btn" id="calcOffsetBtn">Compute</button>
+          </div>
+          <div class="output-box" id="offsetOut">Address = Base + (Relative Index × Record Size).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXAM QUIZ -->
+    <section id="exam" class="panel">
+      <div class="card">
+        <h2>Test Practice Quiz</h2>
+        <div id="quizBox"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === target));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // Unit II BST
+    class BSTNode {
+      constructor(val) { this.val = val; this.left = null; this.right = null; }
+    }
+    function insertBST(root, val) {
+      if (!root) return new BSTNode(val);
+      if (val < root.val) root.left = insertBST(root.left, val);
+      else if (val > root.val) root.right = insertBST(root.right, val);
+      return root;
+    }
+    function minBST(n) { while (n && n.left) n = n.left; return n; }
+    function deleteBST(root, val) {
+      if (!root) return null;
+      if (val < root.val) root.left = deleteBST(root.left, val);
+      else if (val > root.val) root.right = deleteBST(root.right, val);
+      else {
+        if (!root.left) return root.right;
+        if (!root.right) return root.left;
+        const succ = minBST(root.right);
+        root.val = succ.val;
+        root.right = deleteBST(root.right, succ.val);
+      }
+      return root;
+    }
+    function traversals(root) {
+      const pre = [], inO = [], post = [];
+      (function dfs(n) {
+        if (!n) return;
+        pre.push(n.val);
+        dfs(n.left);
+        inO.push(n.val);
+        dfs(n.right);
+        post.push(n.val);
+      })(root);
+      return { pre, inO, post };
+    }
+
+    let bst = null;
+    function resetBST() {
+      bst = null;
+      [45, 25, 65, 15, 35, 55, 75].forEach(v => { bst = insertBST(bst, v); });
+      renderBST();
+    }
+    function renderBST() {
+      const svg = document.getElementById('bstSvg');
+      svg.innerHTML = '';
+      if (!bst) {
+        svg.innerHTML = '<text x="300" y="155" fill="#94a3b8" text-anchor="middle" font-size="14">BST Empty</text>';
+        document.getElementById('bstTraversals').textContent = 'Empty tree.';
+        return;
+      }
+      const pos = new Map();
+      (function layout(n, d, l, r) {
+        if (!n) return;
+        const x = (l + r) / 2, y = 42 + d * 62;
+        pos.set(n, { x, y });
+        layout(n.left, d + 1, l, x);
+        layout(n.right, d + 1, x, r);
+      })(bst, 0, 30, 570);
+
+      (function edges(n) {
+        if (!n) return;
+        const p = pos.get(n);
+        [n.left, n.right].forEach(c => {
+          if (c) {
+            const cp = pos.get(c);
+            const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            ln.setAttribute('x1', p.x); ln.setAttribute('y1', p.y);
+            ln.setAttribute('x2', cp.x); ln.setAttribute('y2', cp.y);
+            ln.setAttribute('stroke', '#475569'); ln.setAttribute('stroke-width', '2');
+            svg.appendChild(ln);
+            edges(c);
+          }
+        });
+      })(bst);
+
+      pos.forEach((pt, n) => {
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        const cir = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        cir.setAttribute('cx', pt.x); cir.setAttribute('cy', pt.y); cir.setAttribute('r', '19');
+        cir.setAttribute('fill', '#0284c7'); cir.setAttribute('stroke', '#7dd3fc'); cir.setAttribute('stroke-width', '2');
+        const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        txt.setAttribute('x', pt.x); txt.setAttribute('y', pt.y + 5);
+        txt.setAttribute('text-anchor', 'middle'); txt.setAttribute('fill', '#fff');
+        txt.setAttribute('font-size', '12.5'); txt.setAttribute('font-weight', 'bold');
+        txt.textContent = n.val;
+        g.appendChild(cir); g.appendChild(txt);
+        svg.appendChild(g);
+      });
+
+      const t = traversals(bst);
+      document.getElementById('bstTraversals').innerHTML =
+        `<div><strong>In-Order:</strong> ${t.inO.map(x => `<span class="highlight-chip">${x}</span>`).join('')}</div>` +
+        `<div style="margin-top:0.35rem;"><strong>Pre-Order:</strong> ${t.pre.join(' → ')} | <strong>Post-Order:</strong> ${t.post.join(' → ')}</div>`;
+    }
+    document.getElementById('bstInsertBtn').addEventListener('click', () => {
+      const v = parseInt(document.getElementById('bstInput').value, 10);
+      if (!Number.isNaN(v)) { bst = insertBST(bst, v); document.getElementById('bstInput').value = ''; renderBST(); }
+    });
+    document.getElementById('bstDeleteBtn').addEventListener('click', () => {
+      const v = parseInt(document.getElementById('bstInput').value, 10);
+      if (!Number.isNaN(v)) { bst = deleteBST(bst, v); document.getElementById('bstInput').value = ''; renderBST(); }
+    });
+    document.getElementById('bstResetBtn').addEventListener('click', resetBST);
+    resetBST();
+
+    // Unit II Graph Matrix/List/Expr
+    document.getElementById('showAdjMatrixBtn').addEventListener('click', () => {
+      document.getElementById('graphRepBox').innerHTML =
+        `<strong>Adjacency Matrix (A, B, C, D):</strong><pre>    A B C D
+A [ 0 1 1 0 ]
+B [ 1 0 0 1 ]
+C [ 1 0 0 1 ]
+D [ 0 1 1 0 ]</pre>`;
+    });
+    document.getElementById('showAdjListBtn').addEventListener('click', () => {
+      document.getElementById('graphRepBox').innerHTML =
+        `<strong>Adjacency List:</strong><br/>A → B → C<br/>B → A → D<br/>C → A → D<br/>D → B → C`;
+    });
+    document.getElementById('showExprBtn').addEventListener('click', () => {
+      document.getElementById('graphRepBox').innerHTML =
+        `<strong>Expression Tree for (A + B) * C:</strong><br/>` +
+        `Pre-Order (Prefix): <code>* + A B C</code><br/>` +
+        `In-Order (Infix): <code>(A + B) * C</code><br/>` +
+        `Post-Order (Postfix): <code>A B + C *</code>`;
+    });
+
+    // Unit III DLL / SLL / Stack / Queue
+    let items = ['12', '24', '36'];
+    function renderStruct() {
+      const mode = document.getElementById('structType').value;
+      const stage = document.getElementById('structStage');
+      stage.innerHTML = '';
+      if (!items.length) {
+        stage.innerHTML = '<span style="color:var(--muted);font-size:0.86rem;">Empty</span>';
+        return;
+      }
+      items.forEach((val, idx) => {
+        const div = document.createElement('div');
+        div.className = 'dll-node';
+        if (mode === 'dll') {
+          const prevLbl = idx === 0 ? 'NULL' : items[idx - 1];
+          const nextLbl = idx === items.length - 1 ? 'NULL' : items[idx + 1];
+          div.innerHTML = `<span class="ptr-tag">prev:${prevLbl}</span><span>${val}</span><span class="ptr-tag">next:${nextLbl}</span>`;
+        } else {
+          div.textContent = val;
+        }
+        stage.appendChild(div);
+
+        if (mode === 'dll' && idx < items.length - 1) {
+          const sp = document.createElement('span');
+          sp.className = 'link-arrow';
+          sp.textContent = '⇄';
+          stage.appendChild(sp);
+        } else if (mode === 'sll') {
+          const sp = document.createElement('span');
+          sp.className = 'link-arrow';
+          sp.textContent = idx < items.length - 1 ? '→' : '→ NULL';
+          stage.appendChild(sp);
+        }
+      });
+    }
+
+    document.getElementById('structType').addEventListener('change', renderStruct);
+    document.getElementById('structInsertBtn').addEventListener('click', () => {
+      const inp = document.getElementById('structVal');
+      const mode = document.getElementById('structType').value;
+      const v = inp.value.trim() || `${(items.length + 1) * 10}`;
+      if (mode === 'dll' || mode === 'sll') items.unshift(v);
+      else items.push(v);
+      inp.value = '';
+      renderStruct();
+      document.getElementById('structLog').textContent = `Inserted "${v}" (${mode.toUpperCase()}).`;
+    });
+    document.getElementById('structDeleteBtn').addEventListener('click', () => {
+      const mode = document.getElementById('structType').value;
+      if (!items.length) { document.getElementById('structLog').textContent = 'Already empty.'; return; }
+      const rem = mode === 'stack' ? items.pop() : items.shift();
+      renderStruct();
+      document.getElementById('structLog').textContent = `Deleted "${rem}" (${mode.toUpperCase()}).`;
+    });
+    document.getElementById('structSortBtn').addEventListener('click', () => {
+      items.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+      renderStruct();
+      document.getElementById('structLog').textContent = 'Sorted elements.';
+    });
+    renderStruct();
+
+    // Unit IV Offset Calc
+    document.getElementById('calcOffsetBtn').addEventListener('click', () => {
+      const base = parseInt(document.getElementById('baseByte').value, 10) || 0;
+      const size = Math.max(1, parseInt(document.getElementById('recBytes').value, 10) || 32);
+      const idx = Math.max(0, parseInt(document.getElementById('relIdx').value, 10) || 0);
+      const addr = base + idx * size;
+      document.getElementById('offsetOut').innerHTML =
+        `Address = <code>${base} + (${idx} × ${size}) = ${addr}</code> bytes`;
+    });
+
+    // Exam Quiz
+    const qs = [
+      {
+        q: 'What extra pointer does a Doubly Linked List node store compared to a Singly Linked List node?',
+        opts: ['A pointer to the root', 'A prev pointer to the preceding node', 'Two child pointers', 'An index offset'],
+        ans: 1,
+        why: 'Doubly linked list nodes maintain both prev and next pointers.'
+      },
+      {
+        q: 'In a Complete Binary Tree, how are levels and nodes filled?',
+        opts: [
+          'Every node has either 0 or 2 children',
+          'All levels are full except possibly the last, which is filled left-to-right',
+          'Only leaf nodes have values',
+          'Left children are always greater than right children'
+        ],
+        ans: 1,
+        why: 'Complete binary trees fill level-by-level from left to right (0/2 children defines a full binary tree).'
+      },
+      {
+        q: 'Which traversal of an expression tree yields Postfix (Reverse Polish) notation?',
+        opts: ['Pre-order', 'In-order', 'Post-order', 'Breadth-first'],
+        ans: 2,
+        why: 'Post-order visits left, right, then root operator—matching postfix notation.'
+      },
+      {
+        q: 'Which file organization accesses records via relative position / address calculation without reading from byte 0?',
+        opts: ['Sequential only', 'Relative / Random', 'Plain text log', 'LIFO buffer'],
+        ans: 1,
+        why: 'Relative/random organization computes or looks up the record position directly.'
+      },
+      {
+        q: 'Which management decision level focuses on long-term direction and competitive advantage?',
+        opts: ['Operational', 'Tactical', 'Strategic', 'Syntax level'],
+        ans: 2,
+        why: 'Strategic decisions set long-range organizational direction.'
+      },
+      {
+        q: 'Which data structure is used to implement Breadth-First Search (BFS)?',
+        opts: ['Queue', 'Stack', 'Fixed record file', 'Primitive int'],
+        ans: 0,
+        why: 'BFS uses a FIFO queue to explore nodes level by level.'
+      }
+    ];
+
+    let correctCount = 0;
+    const answered = new Array(qs.length).fill(false);
+    const quizBox = document.getElementById('quizBox');
+
+    qs.forEach((item, i) => {
+      const card = document.createElement('div');
+      card.className = 'quiz-q';
+      card.innerHTML = `<div><strong>Q${i + 1}.</strong> ${item.q}</div>`;
+      const opts = document.createElement('div');
+      opts.className = 'quiz-options';
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+
+      item.opts.forEach((o, idx) => {
+        const b = document.createElement('button');
+        b.className = 'opt-btn';
+        b.textContent = o;
+        b.addEventListener('click', () => {
+          opts.querySelectorAll('.opt-btn').forEach(btn => btn.classList.remove('correct', 'wrong'));
+          const wasCorrect = answered[i] === 'right';
+          if (idx === item.ans) {
+            b.classList.add('correct');
+            if (!wasCorrect) correctCount++;
+            answered[i] = 'right';
+            fb.innerHTML = `<span style="color:var(--success);font-weight:700;">Correct:</span> ${item.why}`;
+          } else {
+            b.classList.add('wrong');
+            opts.children[item.ans].classList.add('correct');
+            if (wasCorrect) correctCount--;
+            answered[i] = 'wrong';
+            fb.innerHTML = `<span style="color:var(--danger);font-weight:700;">Incorrect:</span> ${item.why}`;
+          }
+          document.getElementById('quizScorePill').textContent = `Quiz: ${correctCount} / ${qs.length}`;
+        });
+        opts.appendChild(b);
+      });
+
+      card.appendChild(opts);
+      card.appendChild(fb);
+      quizBox.appendChild(card);
+    });
+  </script>
+</body>
+</html>
