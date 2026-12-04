@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CDST4101 Exam Prep — Data Structures</title>
+  <title>CDST4101: Data Structures — Learning & Exam Prep</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -35,7 +35,7 @@
       font-family: var(--font-sans);
       background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.6;
       min-height: 100vh;
       touch-action: manipulation;
     }
@@ -43,17 +43,17 @@
     header {
       background: linear-gradient(135deg, #0c4a6e 0%, #1e1b4b 100%);
       border-bottom: 1px solid var(--border);
-      padding: 1.1rem 1rem;
+      padding: 1.15rem 1rem;
     }
 
     .header-inner {
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.85rem;
+      gap: 0.9rem;
     }
 
     .course-badge {
@@ -67,20 +67,43 @@
       border: 1px solid rgba(56, 189, 248, 0.4);
       padding: 0.22rem 0.65rem;
       border-radius: 999px;
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.35rem;
     }
 
-    h1 { font-size: 1.32rem; font-weight: 700; }
-    .subtitle { color: #cbd5e1; font-size: 0.86rem; }
+    h1 { font-size: 1.35rem; font-weight: 700; line-height: 1.25; }
+    .subtitle { color: #cbd5e1; font-size: 0.88rem; margin-top: 0.2rem; }
 
-    .score-pill {
-      background: rgba(15, 23, 42, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      padding: 0.55rem 0.9rem;
+    /* Mode Switcher */
+    .mode-switcher {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 0.25rem;
       border-radius: 12px;
-      font-size: 0.85rem;
+      gap: 0.25rem;
+    }
+
+    .mode-btn {
+      min-height: var(--tap-min);
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: #cbd5e1;
       font-weight: 700;
-      color: var(--success);
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .mode-btn.active.learn {
+      background: var(--accent);
+      color: #082f49;
+    }
+
+    .mode-btn.active.exam {
+      background: var(--warn);
+      color: #1c1917;
     }
 
     nav {
@@ -92,7 +115,7 @@
     }
 
     .nav-inner {
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 0 auto;
       display: flex;
       overflow-x: auto;
@@ -124,17 +147,25 @@
     }
 
     main {
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 1rem 0.85rem 3.5rem;
+      padding: 1.1rem 0.85rem 4rem;
     }
 
-    .panel { display: none; }
-    .panel.active { display: block; }
+    .view-section { display: none; }
+    .view-section.active { display: block; animation: fadeIn 0.2s ease; }
+
+    .unit-panel { display: none; }
+    .unit-panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
       gap: 1rem;
       margin-bottom: 1rem;
     }
@@ -143,36 +174,36 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.05rem;
+      padding: 1.1rem;
       margin-bottom: 1rem;
     }
 
     .card h2 {
-      font-size: 1.08rem;
+      font-size: 1.1rem;
       margin-bottom: 0.55rem;
       color: var(--accent);
     }
 
     .card h3 {
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       margin: 0.8rem 0 0.35rem;
       color: #e2e8f0;
     }
 
-    p { color: #cbd5e1; margin-bottom: 0.65rem; font-size: 0.92rem; }
+    p { color: #cbd5e1; margin-bottom: 0.65rem; font-size: 0.93rem; }
 
-    ul.exam-list {
+    ul.topic-list {
       list-style: none;
       display: grid;
-      gap: 0.5rem;
+      gap: 0.55rem;
     }
 
-    ul.exam-list li {
+    ul.topic-list li {
       background: var(--surface-2);
-      padding: 0.65rem 0.8rem;
+      padding: 0.7rem 0.85rem;
       border-radius: 10px;
       border-left: 3px solid var(--accent-2);
-      font-size: 0.9rem;
+      font-size: 0.91rem;
     }
 
     .term { font-weight: 700; color: #fff; }
@@ -201,7 +232,7 @@
       border-radius: 10px;
       padding: 0.8rem;
       overflow-x: auto;
-      font-size: 0.8rem;
+      font-size: 0.81rem;
       color: #e2e8f0;
       margin: 0.5rem 0;
       -webkit-overflow-scrolling: touch;
@@ -357,8 +388,24 @@
 
     .feedback { margin-top: 0.5rem; font-size: 0.86rem; color: var(--muted); }
 
+    .score-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
     @media (max-width: 600px) {
       h1 { font-size: 1.2rem; }
+      .mode-switcher { width: 100%; }
+      .mode-btn { flex: 1; text-align: center; }
       svg.tree-svg { height: 345px; }
       .controls > input,
       .controls > select,
@@ -394,196 +441,269 @@
   <header>
     <div class="header-inner">
       <div>
-        <span class="course-badge">CDST4101 • Exam-Focused Review</span>
-        <h1>Data Structures Test &amp; Exam Prep</h1>
-        <p class="subtitle">Strictly mapped to Units I–IV of the CDST4101 outline</p>
+        <span class="course-badge">CDST4101 • Data Structures</span>
+        <h1>Interactive Study &amp; Exam Studio</h1>
+        <p class="subtitle" id="headerSubtitle">Learning Mode: Deep explanations, examples &amp; interactive labs across Units I–IV</p>
       </div>
-      <div class="score-pill" id="quizScorePill">Quiz: 0 / 6</div>
+      <div class="mode-switcher" role="group" aria-label="Study Mode Switcher">
+        <button class="mode-btn learn active" id="learnModeBtn" data-mode="learn">Learning Mode</button>
+        <button class="mode-btn exam" id="examModeBtn" data-mode="exam">Exam Prep</button>
+      </div>
     </div>
   </header>
 
-  <nav aria-label="Units">
+  <!-- LEARNING MODE NAVIGATION -->
+  <nav id="learnNav" aria-label="Learning Units">
     <div class="nav-inner">
-      <button class="tab-btn active" data-tab="u1">Unit I: Principles</button>
-      <button class="tab-btn" data-tab="u2">Unit II: Graphs &amp; Trees</button>
-      <button class="tab-btn" data-tab="u3">Unit III: C++ &amp; Lists</button>
-      <button class="tab-btn" data-tab="u4">Unit IV: File Processing</button>
-      <button class="tab-btn" data-tab="exam">Test Quiz (6 Qs)</button>
+      <button class="tab-btn active" data-unit="lu1">Unit I: Data &amp; ADTs</button>
+      <button class="tab-btn" data-unit="lu2">Unit II: Graphs &amp; Trees</button>
+      <button class="tab-btn" data-unit="lu3">Unit III: C++ Structures</button>
+      <button class="tab-btn" data-unit="lu4">Unit IV: File Processing</button>
     </div>
   </nav>
 
   <main>
-    <!-- UNIT I -->
-    <section id="u1" class="panel active">
-      <div class="grid-2">
-        <div class="card">
-          <h2>Must-Know Definitions (Unit I)</h2>
-          <ul class="exam-list">
-            <li><span class="term">Data vs. Information:</span> Raw unorganized facts vs. processed, meaningful data used for decisions.</li>
-            <li><span class="term">Abstraction &amp; Information Hiding:</span> Exposing only essential interface/behavior while hiding internal details.</li>
-            <li><span class="term">Data Encapsulation:</span> Binding data attributes and methods that manipulate them together (e.g., class).</li>
-            <li><span class="term">Abstract Data Type (ADT):</span> Logical specification of data + allowed operations, independent of implementation.</li>
-            <li><span class="term">Data Structure:</span> Concrete physical implementation of an ADT in memory.</li>
-            <li><span class="term">Primitive Types (C++):</span> <code>int</code>, <code>float</code>, <code>double</code>, <code>char</code>, <code>bool</code>.</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h2>Decision Levels &amp; Management (Unit I)</h2>
-          <table class="mobile-stack">
-            <thead>
-              <tr><th>Decision / Level</th><th>Scope</th><th>Test Clue</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td data-label="Decision / Level"><strong>Strategic</strong></td>
-                <td data-label="Scope">Long-term, top-level direction</td>
-                <td data-label="Test Clue">Multi-year goals, competitive advantage, expansion</td>
-              </tr>
-              <tr>
-                <td data-label="Decision / Level"><strong>Tactical</strong></td>
-                <td data-label="Scope">Medium-term, control &amp; allocation</td>
-                <td data-label="Test Clue">Resource scheduling, budgeting, department plans</td>
-              </tr>
-              <tr>
-                <td data-label="Decision / Level"><strong>Operational</strong></td>
-                <td data-label="Scope">Short-term, daily execution</td>
-                <td data-label="Test Clue">Routine transactions, daily logs, order processing</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- UNIT II -->
-    <section id="u2" class="panel">
-      <div class="grid-2">
-        <div class="card">
-          <h2>Graph &amp; Tree Terminology (Unit II)</h2>
-          <ul class="exam-list">
-            <li><span class="term">Graph Terms:</span> Vertex/node, edge, <strong>weighted</strong> vs. <strong>unweighted</strong>, <strong>labeled</strong>, <strong>directed</strong> vs. <strong>undirected</strong>, <strong>degree</strong> (edges incident to vertex), <strong>cycle</strong> (closed path), <strong>complete graph</strong> (every distinct pair has an edge).</li>
-            <li><span class="term">Adjacency Matrix vs. List:</span> Matrix = V×V table (1/0 or weight); List = array/list of adjacent neighbors per vertex.</li>
-            <li><span class="term">DFS vs. BFS:</span> DFS goes deep along paths (stack/recursion); BFS visits level-by-level (queue).</li>
-            <li><span class="term">Tree Terms:</span> Root, parent, child, sibling, ancestor, descendant, internal node, leaf, subtree, level, height.</li>
-            <li><span class="term">Full vs. Complete Binary Tree:</span> <strong>Full</strong> = every non-leaf has 2 children (0 or 2 children per node). <strong>Complete</strong> = all levels filled except possibly the last, filled left-to-right.</li>
-            <li><span class="term">BST &amp; Expression Tree:</span> BST has <code>left &lt; root &lt; right</code>. Expression tree has operators in internal nodes, operands at leaves (Pre = prefix, In = infix, Post = postfix).</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h2>BST Insert / Delete &amp; Traversals</h2>
-          <div class="controls">
-            <input type="number" id="bstInput" placeholder="Key" inputmode="numeric" />
-            <button class="btn" id="bstInsertBtn">Insert</button>
-            <button class="btn danger" id="bstDeleteBtn">Delete</button>
-            <button class="btn secondary" id="bstResetBtn">Reset</button>
+    <!-- ==================== LEARNING MODE ==================== -->
+    <section id="learnView" class="view-section active">
+      <!-- UNIT I -->
+      <div id="lu1" class="unit-panel active">
+        <div class="grid-2">
+          <div class="card">
+            <h2>1. Core Terms &amp; Abstraction Principles</h2>
+            <p>Before building structures in code, understand how data becomes useful information and how abstraction keeps software manageable:</p>
+            <ul class="topic-list">
+              <li><span class="term">Data vs. Information:</span> <em>Data</em> are raw symbols/facts (e.g., <code>88, 92, 79</code>); <em>Information</em> is data processed into context with meaning (e.g., a student's course average and grade standing).</li>
+              <li><span class="term">Abstraction &amp; Information Hiding:</span> Abstraction highlights <em>what</em> a component does while hiding <em>how</em> it works internally. Information hiding protects internal state from accidental corruption.</li>
+              <li><span class="term">Data Encapsulation:</span> Packaging data fields and the operations that access/modify them together (such as private member variables with public methods in a C++ <code>class</code>).</li>
+              <li><span class="term">Abstract Data Type (ADT):</span> A mathematical/logical specification of data values and allowed operations (e.g., Stack: <code>push</code>, <code>pop</code>, <code>peek</code>) without fixing the memory layout.</li>
+              <li><span class="term">Data Structure:</span> The concrete physical arrangement in memory and algorithms that implement an ADT (e.g., array-backed or pointer-linked nodes).</li>
+            </ul>
           </div>
-          <svg class="tree-svg" id="bstSvg" viewBox="0 0 600 310" role="img" aria-label="BST Diagram"></svg>
-          <div class="output-box" id="bstTraversals"></div>
-        </div>
-      </div>
 
-      <div class="card">
-        <h2>Adjacency Matrix vs. Adjacency List Toggle</h2>
-        <p>Sample undirected graph with vertices <code>A, B, C, D</code> and edges <code>(A,B), (A,C), (B,D), (C,D)</code>:</p>
-        <div class="controls">
-          <button class="btn" id="showAdjMatrixBtn">Adjacency Matrix</button>
-          <button class="btn secondary" id="showAdjListBtn">Adjacency List</button>
-          <button class="btn secondary" id="showExprBtn">Expression Tree (A+B)*C</button>
-        </div>
-        <div class="output-box" id="graphRepBox">Tap a button to inspect representation or traversals.</div>
-      </div>
-    </section>
-
-    <!-- UNIT III -->
-    <section id="u3" class="panel">
-      <div class="grid-2">
-        <div class="card">
-          <h2>Doubly Linked List, Stack &amp; Queue Lab (Unit III)</h2>
-          <p>Covers 1D/2D arrays (<code>int, float, string</code>), stacks, queues, and <strong>singly &amp; doubly linked lists</strong> with <code>traverse, insert, delete, update, sort, retrieve</code>.</p>
-          <div class="controls">
-            <select id="structType" aria-label="Structure Type">
-              <option value="dll">Doubly Linked List (prev / next)</option>
-              <option value="sll">Singly Linked List (next only)</option>
-              <option value="stack">Stack (LIFO)</option>
-              <option value="queue">Queue (FIFO)</option>
-            </select>
-            <input type="text" id="structVal" placeholder="Value" />
-            <button class="btn" id="structInsertBtn">Insert</button>
-            <button class="btn warn" id="structDeleteBtn">Delete</button>
-            <button class="btn secondary" id="structSortBtn">Sort</button>
+          <div class="card">
+            <h2>2. Information as a Resource &amp; Decision Levels</h2>
+            <p>Organizations treat information as a strategic asset that creates competitive advantage across planning, control, and operational layers:</p>
+            <table class="mobile-stack">
+              <thead>
+                <tr><th>Decision / Level</th><th>Time Horizon</th><th>How Data Is Used</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Decision / Level"><strong>Strategic</strong></td>
+                  <td data-label="Time Horizon">Long-term</td>
+                  <td data-label="How Data Is Used">Market/program direction, competitive positioning, major investments</td>
+                </tr>
+                <tr>
+                  <td data-label="Decision / Level"><strong>Tactical</strong></td>
+                  <td data-label="Time Horizon">Medium-term</td>
+                  <td data-label="How Data Is Used">Resource allocation, lab/class scheduling, departmental targets</td>
+                </tr>
+                <tr>
+                  <td data-label="Decision / Level"><strong>Operational</strong></td>
+                  <td data-label="Time Horizon">Day-to-day</td>
+                  <td data-label="How Data Is Used">Routine transactions, attendance logs, file updates, order entry</td>
+                </tr>
+              </tbody>
+            </table>
+            <h3>Primitive Data Types in C++</h3>
+            <p>Fundamental scalar types—<code>int</code>, <code>float</code>, <code>double</code>, <code>char</code>, <code>bool</code>—are declared explicitly in C++ and serve as the basic elements inside arrays, nodes, and records.</p>
           </div>
-          <div class="stage" id="structStage"></div>
-          <div class="output-box" id="structLog">Ready.</div>
+        </div>
+      </div>
+
+      <!-- UNIT II -->
+      <div id="lu2" class="unit-panel">
+        <div class="grid-2">
+          <div class="card">
+            <h2>1. Graph Theory &amp; Traversals</h2>
+            <p>A graph models pairwise relationships between <strong>vertices</strong> (nodes) and <strong>edges</strong> (connections):</p>
+            <ul class="topic-list">
+              <li><span class="term">Key Graph Terms:</span> <em>Weighted</em> (edges carry costs/distances) vs. <em>unweighted</em>; <em>labeled</em>; <em>directed</em> (one-way edges) vs. <em>undirected</em> (two-way); <em>degree</em> (number of edges at a vertex); <em>cycle</em> (path starting and ending at the same vertex); <em>complete graph</em> (edge between every pair of distinct vertices).</li>
+              <li><span class="term">Adjacency Matrix vs. List:</span> An <em>adjacency matrix</em> uses a V×V table (great for dense graphs and O(1) edge checks); an <em>adjacency list</em> stores each vertex's neighbors (saves space on sparse graphs).</li>
+              <li><span class="term">DFS vs. BFS:</span> <em>Depth-First Search (DFS)</em> follows a branch as deep as possible before backtracking (uses a stack or recursion). <em>Breadth-First Search (BFS)</em> explores neighbors level-by-level (uses a queue).</li>
+            </ul>
+            <div class="controls">
+              <button class="btn" id="learnMatrixBtn">View Adjacency Matrix</button>
+              <button class="btn secondary" id="learnListBtn">View Adjacency List</button>
+              <button class="btn secondary" id="learnBfsDfsBtn">Compare BFS vs. DFS</button>
+            </div>
+            <div class="output-box" id="learnGraphBox">Click a button above to inspect graph representations and traversals.</div>
+          </div>
+
+          <div class="card">
+            <h2>2. Trees, Binary Search Trees &amp; Expression Trees</h2>
+            <p>Trees are hierarchical structures with a <strong>root</strong>, <strong>parent/child</strong> links, <strong>subtrees</strong>, <strong>level</strong>, and <strong>height</strong>. A <strong>full binary tree</strong> has every node with 0 or 2 children; a <strong>complete binary tree</strong> fills levels left-to-right.</p>
+            <div class="controls">
+              <input type="number" id="learnBstVal" placeholder="Key (e.g. 28)" inputmode="numeric" />
+              <button class="btn" id="learnBstInsert">Insert</button>
+              <button class="btn danger" id="learnBstDelete">Delete</button>
+              <button class="btn secondary" id="learnBstReset">Reset</button>
+            </div>
+            <svg class="tree-svg" id="learnBstSvg" viewBox="0 0 600 310" role="img" aria-label="BST Diagram"></svg>
+            <div class="output-box" id="learnBstInfo"></div>
+          </div>
         </div>
 
         <div class="card">
-          <h2>Doubly Linked List Pointer Logic (C++)</h2>
-          <p>Each node holds <code>prev</code> and <code>next</code> pointers—allowing traversal in both directions and O(1) link re-wiring when node pointers are known.</p>
-          <pre><code>struct DNode {
+          <h2>3. Expression Trees &amp; Traversal Orders</h2>
+          <p>In an expression tree, internal nodes hold operators and leaf nodes hold operands. For <code>(A + B) * C</code>:</p>
+          <div class="controls">
+            <button class="btn secondary" data-order="pre">Pre-Order (Root-Left-Right)</button>
+            <button class="btn secondary" data-order="in">In-Order (Left-Root-Right)</button>
+            <button class="btn secondary" data-order="post">Post-Order (Left-Right-Root)</button>
+          </div>
+          <div class="output-box" id="learnExprBox">Select a traversal order to see how it reads the expression tree.</div>
+        </div>
+      </div>
+
+      <!-- UNIT III -->
+      <div id="lu3" class="unit-panel">
+        <div class="grid-2">
+          <div class="card">
+            <h2>1. Linear Data Structures &amp; Manipulation in C++</h2>
+            <p>Unit III covers building and manipulating <strong>1D and 2D arrays</strong> (<code>int, float, string</code>), <strong>stacks</strong>, <strong>queues</strong>, and <strong>singly &amp; doubly linked lists</strong> using operations: <em>traverse, insert, delete, update, sort, retrieve</em>.</p>
+            <div class="controls">
+              <select id="learnStructType" aria-label="Data Structure">
+                <option value="dll">Doubly Linked List (prev / next)</option>
+                <option value="sll">Singly Linked List (next)</option>
+                <option value="stack">Stack (LIFO)</option>
+                <option value="queue">Queue (FIFO)</option>
+              </select>
+              <input type="text" id="learnStructInput" placeholder="Value (e.g. 15)" />
+              <button class="btn" id="learnStructAdd">Insert / Push</button>
+              <button class="btn warn" id="learnStructRem">Delete / Pop</button>
+              <button class="btn secondary" id="learnStructSort">Sort</button>
+            </div>
+            <div class="stage" id="learnStructStage"></div>
+            <div class="output-box" id="learnStructMsg">Try inserting, deleting, or sorting elements.</div>
+          </div>
+
+          <div class="card">
+            <h2>2. C++ Doubly Linked List &amp; BST Implementation</h2>
+            <p>Doubly linked nodes maintain both <code>prev</code> and <code>next</code> pointers so you can step forward and backward:</p>
+            <pre><code>struct DNode {
     int data;
     DNode* prev;
     DNode* next;
     DNode(int v) : data(v), prev(nullptr), next(nullptr) {}
 };
 
-// Insert new node at front (head)
-void insertFront(DNode*&amp; head, int val) {
-    DNode* n = new DNode(val);
-    n-&gt;next = head;
-    if (head != nullptr) head-&gt;prev = n;
-    head = n;
+void insertAtHead(DNode*&amp; head, int val) {
+    DNode* node = new DNode(val);
+    node-&gt;next = head;
+    if (head != nullptr) {
+        head-&gt;prev = node;
+    }
+    head = node;
 }</code></pre>
-        </div>
-      </div>
-    </section>
-
-    <!-- UNIT IV -->
-    <section id="u4" class="panel">
-      <div class="grid-2">
-        <div class="card">
-          <h2>File Processing Essentials (Unit IV)</h2>
-          <ul class="exam-list">
-            <li><span class="term">Access Modes:</span> Input (read), Output (write), Input/Output (read &amp; update).</li>
-            <li><span class="term">Fixed vs. Variable Records:</span> Fixed = uniform size (fast offset math, possible padding waste). Variable = size varies (saves space, needs delimiters/length prefix, trickier in-place updates).</li>
-            <li><span class="term">File Organizations:</span> <strong>Sequential</strong> (ordered records), <strong>Relative</strong> (addressed by relative record number/position), <strong>Indexed</strong> (uses an index file/table), <strong>Multi-key</strong> (searchable by multiple fields).</li>
-            <li><span class="term">Addressing &amp; Lookup:</span> <strong>Absolute addressing</strong> (exact physical/base address) vs. <strong>Relative addressing</strong> (offset from start/base); <strong>directory lookup</strong> maps key/name to location; <strong>address calculation</strong> computes record slot/byte address.</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h2>Relative Record Address Calculator</h2>
-          <p>Compute byte offset for fixed-length sequential/relative records:</p>
-          <div class="controls">
-            <label>Base Byte: <input type="number" id="baseByte" value="0" inputmode="numeric" style="width:85px;" /></label>
-            <label>Rec Size (B): <input type="number" id="recBytes" value="32" min="1" inputmode="numeric" style="width:85px;" /></label>
-            <label>Rel. Index: <input type="number" id="relIdx" value="3" min="0" inputmode="numeric" style="width:85px;" /></label>
-            <button class="btn" id="calcOffsetBtn">Compute</button>
           </div>
-          <div class="output-box" id="offsetOut">Address = Base + (Relative Index × Record Size).</div>
+        </div>
+      </div>
+
+      <!-- UNIT IV -->
+      <div id="lu4" class="unit-panel">
+        <div class="grid-2">
+          <div class="card">
+            <h2>1. File Access Modes, Record Formats &amp; Organizations</h2>
+            <ul class="topic-list">
+              <li><span class="term">File Access Modes:</span> <em>Input</em> (read data), <em>Output</em> (write/create data), and <em>Input/Output</em> (read existing records and write updates).</li>
+              <li><span class="term">Fixed vs. Variable Length Records:</span> <em>Fixed-length</em> records use a uniform byte size—fast direct offset math and clean in-place updates, though short records leave unused padding. <em>Variable-length</em> records match actual data size—saving space, but requiring delimiters or length prefixes and complicating in-place overwrites.</li>
+              <li><span class="term">File Organizations:</span> <em>Sequential</em> (records stored/processed in order), <em>Relative</em> (records placed/retrieved by relative record number/position), <em>Indexed</em> (uses an index structure for fast lookup), and <em>Multi-key</em> (supports lookup by more than one key field).</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h2>2. Addressing, Lookup &amp; Offset Calculation</h2>
+            <p>Contrast <strong>absolute addressing</strong> (exact physical/base address) with <strong>relative addressing</strong> (offset from a starting point), <strong>directory lookup</strong> (resolving names/keys to locations), and <strong>address calculation</strong> (computing byte/record position).</p>
+            <div class="controls">
+              <label>Base Byte: <input type="number" id="lBase" value="0" inputmode="numeric" style="width:85px;" /></label>
+              <label>Rec Size (B): <input type="number" id="lRecSize" value="48" min="1" inputmode="numeric" style="width:85px;" /></label>
+              <label>Rel. Index: <input type="number" id="lIdx" value="2" min="0" inputmode="numeric" style="width:85px;" /></label>
+              <button class="btn" id="lCalcBtn">Calculate</button>
+            </div>
+            <div class="output-box" id="lCalcOut">Enter parameters and click <strong>Calculate</strong>.</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- EXAM QUIZ -->
-    <section id="exam" class="panel">
+    <!-- ==================== EXAM PREP MODE ==================== -->
+    <section id="examView" class="view-section">
       <div class="card">
-        <h2>Test Practice Quiz</h2>
-        <div id="quizBox"></div>
+        <h2>Exam Prep: High-Yield Traps &amp; Practice Test</h2>
+        <p>Use this mode to drill test concepts and avoid common mix-ups across Units I–IV.</p>
+        <ul class="topic-list" style="margin-bottom:1rem;">
+          <li><span class="term">ADT vs. Data Structure:</span> ADT = logical operations/behavior; Data Structure = concrete memory implementation.</li>
+          <li><span class="term">Full vs. Complete Binary Tree:</span> Full = 0 or 2 children per node; Complete = levels filled left-to-right with last level possibly partial.</li>
+          <li><span class="term">BFS vs. DFS:</span> BFS = queue (level-by-level); DFS = stack/recursion (deep path first).</li>
+          <li><span class="term">Fixed vs. Variable Records:</span> Fixed = direct offset <code>index × size</code>; Variable = compact, harder to overwrite in place.</li>
+        </ul>
+
+        <div class="score-banner">
+          <span id="examScoreText">Score: 0 / 6</span>
+          <button class="btn secondary" id="resetExamBtn">Reset Quiz</button>
+        </div>
+        <div id="examQuizContainer"></div>
       </div>
     </section>
   </main>
 
   <script>
-    // Tabs
-    document.querySelectorAll('.tab-btn').forEach(btn => {
+    // Mode Switching (Learning vs Exam Prep)
+    const learnBtn = document.getElementById('learnModeBtn');
+    const examBtn = document.getElementById('examModeBtn');
+    const learnNav = document.getElementById('learnNav');
+    const learnView = document.getElementById('learnView');
+    const examView = document.getElementById('examView');
+    const subtitle = document.getElementById('headerSubtitle');
+
+    function setMode(mode) {
+      const isLearn = mode === 'learn';
+      learnBtn.classList.toggle('active', isLearn);
+      examBtn.classList.toggle('active', !isLearn);
+      learnNav.style.display = isLearn ? 'block' : 'none';
+      learnView.classList.toggle('active', isLearn);
+      examView.classList.toggle('active', !isLearn);
+      subtitle.textContent = isLearn
+        ? 'Learning Mode: Deep explanations, examples & interactive labs across Units I–IV'
+        : 'Exam Prep Mode: Key distinctions & interactive test questions for CDST4101';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    learnBtn.addEventListener('click', () => setMode('learn'));
+    examBtn.addEventListener('click', () => setMode('exam'));
+
+    // Unit Tabs inside Learning Mode
+    document.querySelectorAll('#learnNav .tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        const target = btn.dataset.tab;
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
-        document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === target));
+        const target = btn.dataset.unit;
+        document.querySelectorAll('#learnNav .tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.unit-panel').forEach(p => p.classList.toggle('active', p.id === target));
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
+    });
+
+    // Unit II Graph info buttons
+    document.getElementById('learnMatrixBtn').addEventListener('click', () => {
+      document.getElementById('learnGraphBox').innerHTML =
+        `<strong>Adjacency Matrix (Vertices A, B, C, D):</strong> Rows and columns represent vertices; <code>1</code> marks an edge.<pre>    A B C D
+A [ 0 1 1 0 ]
+B [ 1 0 0 1 ]
+C [ 1 0 0 1 ]
+D [ 0 1 1 0 ]</pre>`;
+    });
+
+    document.getElementById('learnListBtn').addEventListener('click', () => {
+      document.getElementById('learnGraphBox').innerHTML =
+        `<strong>Adjacency List:</strong> Each vertex lists only its direct neighbors.<br/>` +
+        `<code>A → B → C</code><br/><code>B → A → D</code><br/><code>C → A → D</code><br/><code>D → B → C</code>`;
+    });
+
+    document.getElementById('learnBfsDfsBtn').addEventListener('click', () => {
+      document.getElementById('learnGraphBox').innerHTML =
+        `<strong>BFS vs. DFS from A:</strong><br/>` +
+        `• <strong>BFS (Queue):</strong> Visits immediate neighbors first (<code>A → B → C → D</code>).<br/>` +
+        `• <strong>DFS (Stack/Recursion):</strong> Follows a path as far as possible before backtracking (<code>A → B → D → C</code>).`;
     });
 
     // Unit II BST
@@ -610,7 +730,7 @@ void insertFront(DNode*&amp; head, int val) {
       }
       return root;
     }
-    function traversals(root) {
+    function getOrders(root) {
       const pre = [], inO = [], post = [];
       (function dfs(n) {
         if (!n) return;
@@ -623,18 +743,18 @@ void insertFront(DNode*&amp; head, int val) {
       return { pre, inO, post };
     }
 
-    let bst = null;
-    function resetBST() {
-      bst = null;
-      [45, 25, 65, 15, 35, 55, 75].forEach(v => { bst = insertBST(bst, v); });
-      renderBST();
+    let lBst = null;
+    function resetLBst() {
+      lBst = null;
+      [40, 20, 60, 10, 30, 50, 70].forEach(v => { lBst = insertBST(lBst, v); });
+      renderLBst();
     }
-    function renderBST() {
-      const svg = document.getElementById('bstSvg');
+    function renderLBst() {
+      const svg = document.getElementById('learnBstSvg');
       svg.innerHTML = '';
-      if (!bst) {
-        svg.innerHTML = '<text x="300" y="155" fill="#94a3b8" text-anchor="middle" font-size="14">BST Empty</text>';
-        document.getElementById('bstTraversals').textContent = 'Empty tree.';
+      if (!lBst) {
+        svg.innerHTML = '<text x="300" y="155" fill="#94a3b8" text-anchor="middle" font-size="14">Tree empty</text>';
+        document.getElementById('learnBstInfo').textContent = 'Insert keys to build the BST.';
         return;
       }
       const pos = new Map();
@@ -644,7 +764,7 @@ void insertFront(DNode*&amp; head, int val) {
         pos.set(n, { x, y });
         layout(n.left, d + 1, l, x);
         layout(n.right, d + 1, x, r);
-      })(bst, 0, 30, 570);
+      })(lBst, 0, 30, 570);
 
       (function edges(n) {
         if (!n) return;
@@ -660,7 +780,7 @@ void insertFront(DNode*&amp; head, int val) {
             edges(c);
           }
         });
-      })(bst);
+      })(lBst);
 
       pos.forEach((pt, n) => {
         const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
@@ -676,200 +796,207 @@ void insertFront(DNode*&amp; head, int val) {
         svg.appendChild(g);
       });
 
-      const t = traversals(bst);
-      document.getElementById('bstTraversals').innerHTML =
-        `<div><strong>In-Order:</strong> ${t.inO.map(x => `<span class="highlight-chip">${x}</span>`).join('')}</div>` +
-        `<div style="margin-top:0.35rem;"><strong>Pre-Order:</strong> ${t.pre.join(' → ')} | <strong>Post-Order:</strong> ${t.post.join(' → ')}</div>`;
+      const o = getOrders(lBst);
+      document.getElementById('learnBstInfo').innerHTML =
+        `<div><strong>In-Order (Sorted):</strong> ${o.inO.map(x => `<span class="highlight-chip">${x}</span>`).join('')}</div>` +
+        `<div style="margin-top:0.35rem;"><strong>Pre-Order:</strong> ${o.pre.join(' → ')} | <strong>Post-Order:</strong> ${o.post.join(' → ')}</div>`;
     }
-    document.getElementById('bstInsertBtn').addEventListener('click', () => {
-      const v = parseInt(document.getElementById('bstInput').value, 10);
-      if (!Number.isNaN(v)) { bst = insertBST(bst, v); document.getElementById('bstInput').value = ''; renderBST(); }
-    });
-    document.getElementById('bstDeleteBtn').addEventListener('click', () => {
-      const v = parseInt(document.getElementById('bstInput').value, 10);
-      if (!Number.isNaN(v)) { bst = deleteBST(bst, v); document.getElementById('bstInput').value = ''; renderBST(); }
-    });
-    document.getElementById('bstResetBtn').addEventListener('click', resetBST);
-    resetBST();
 
-    // Unit II Graph Matrix/List/Expr
-    document.getElementById('showAdjMatrixBtn').addEventListener('click', () => {
-      document.getElementById('graphRepBox').innerHTML =
-        `<strong>Adjacency Matrix (A, B, C, D):</strong><pre>    A B C D
-A [ 0 1 1 0 ]
-B [ 1 0 0 1 ]
-C [ 1 0 0 1 ]
-D [ 0 1 1 0 ]</pre>`;
+    document.getElementById('learnBstInsert').addEventListener('click', () => {
+      const v = parseInt(document.getElementById('learnBstVal').value, 10);
+      if (!Number.isNaN(v)) { lBst = insertBST(lBst, v); document.getElementById('learnBstVal').value = ''; renderLBst(); }
     });
-    document.getElementById('showAdjListBtn').addEventListener('click', () => {
-      document.getElementById('graphRepBox').innerHTML =
-        `<strong>Adjacency List:</strong><br/>A → B → C<br/>B → A → D<br/>C → A → D<br/>D → B → C`;
+    document.getElementById('learnBstDelete').addEventListener('click', () => {
+      const v = parseInt(document.getElementById('learnBstVal').value, 10);
+      if (!Number.isNaN(v)) { lBst = deleteBST(lBst, v); document.getElementById('learnBstVal').value = ''; renderLBst(); }
     });
-    document.getElementById('showExprBtn').addEventListener('click', () => {
-      document.getElementById('graphRepBox').innerHTML =
-        `<strong>Expression Tree for (A + B) * C:</strong><br/>` +
-        `Pre-Order (Prefix): <code>* + A B C</code><br/>` +
-        `In-Order (Infix): <code>(A + B) * C</code><br/>` +
-        `Post-Order (Postfix): <code>A B + C *</code>`;
+    document.getElementById('learnBstReset').addEventListener('click', resetLBst);
+    resetLBst();
+
+    // Expression tree orders
+    document.querySelectorAll('[data-order]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ord = btn.dataset.order;
+        const box = document.getElementById('learnExprBox');
+        if (ord === 'pre') {
+          box.innerHTML = '<strong>Pre-Order (* + A B C):</strong> Visit operator before operands (Prefix notation).';
+        } else if (ord === 'in') {
+          box.innerHTML = '<strong>In-Order (A + B * C):</strong> Visit left subtree, operator, right subtree (Infix notation; parentheses show <code>(A + B) * C</code>).';
+        } else {
+          box.innerHTML = '<strong>Post-Order (A B + C *):</strong> Visit operands before operator (Postfix notation).';
+        }
+      });
     });
 
-    // Unit III DLL / SLL / Stack / Queue
-    let items = ['12', '24', '36'];
-    function renderStruct() {
-      const mode = document.getElementById('structType').value;
-      const stage = document.getElementById('structStage');
+    // Unit III Linear Structures
+    let lItems = ['10', '20', '30'];
+    function renderLStruct() {
+      const mode = document.getElementById('learnStructType').value;
+      const stage = document.getElementById('learnStructStage');
       stage.innerHTML = '';
-      if (!items.length) {
-        stage.innerHTML = '<span style="color:var(--muted);font-size:0.86rem;">Empty</span>';
+      if (!lItems.length) {
+        stage.innerHTML = '<span style="color:var(--muted);font-size:0.86rem;">Empty structure</span>';
         return;
       }
-      items.forEach((val, idx) => {
+      lItems.forEach((val, idx) => {
         const div = document.createElement('div');
         div.className = 'dll-node';
         if (mode === 'dll') {
-          const prevLbl = idx === 0 ? 'NULL' : items[idx - 1];
-          const nextLbl = idx === items.length - 1 ? 'NULL' : items[idx + 1];
+          const prevLbl = idx === 0 ? 'NULL' : lItems[idx - 1];
+          const nextLbl = idx === lItems.length - 1 ? 'NULL' : lItems[idx + 1];
           div.innerHTML = `<span class="ptr-tag">prev:${prevLbl}</span><span>${val}</span><span class="ptr-tag">next:${nextLbl}</span>`;
         } else {
           div.textContent = val;
         }
         stage.appendChild(div);
 
-        if (mode === 'dll' && idx < items.length - 1) {
+        if (mode === 'dll' && idx < lItems.length - 1) {
           const sp = document.createElement('span');
-          sp.className = 'link-arrow';
-          sp.textContent = '⇄';
+          sp.className = 'link-arrow'; sp.textContent = '⇄';
           stage.appendChild(sp);
         } else if (mode === 'sll') {
           const sp = document.createElement('span');
-          sp.className = 'link-arrow';
-          sp.textContent = idx < items.length - 1 ? '→' : '→ NULL';
+          sp.className = 'link-arrow'; sp.textContent = idx < lItems.length - 1 ? '→' : '→ NULL';
           stage.appendChild(sp);
         }
       });
     }
 
-    document.getElementById('structType').addEventListener('change', renderStruct);
-    document.getElementById('structInsertBtn').addEventListener('click', () => {
-      const inp = document.getElementById('structVal');
-      const mode = document.getElementById('structType').value;
-      const v = inp.value.trim() || `${(items.length + 1) * 10}`;
-      if (mode === 'dll' || mode === 'sll') items.unshift(v);
-      else items.push(v);
+    document.getElementById('learnStructType').addEventListener('change', renderLStruct);
+    document.getElementById('learnStructAdd').addEventListener('click', () => {
+      const inp = document.getElementById('learnStructInput');
+      const mode = document.getElementById('learnStructType').value;
+      const v = inp.value.trim() || `${(lItems.length + 1) * 10}`;
+      if (mode === 'dll' || mode === 'sll') lItems.unshift(v);
+      else lItems.push(v);
       inp.value = '';
-      renderStruct();
-      document.getElementById('structLog').textContent = `Inserted "${v}" (${mode.toUpperCase()}).`;
+      renderLStruct();
+      document.getElementById('learnStructMsg').textContent = `Inserted "${v}" into ${mode.toUpperCase()}.`;
     });
-    document.getElementById('structDeleteBtn').addEventListener('click', () => {
-      const mode = document.getElementById('structType').value;
-      if (!items.length) { document.getElementById('structLog').textContent = 'Already empty.'; return; }
-      const rem = mode === 'stack' ? items.pop() : items.shift();
-      renderStruct();
-      document.getElementById('structLog').textContent = `Deleted "${rem}" (${mode.toUpperCase()}).`;
+    document.getElementById('learnStructRem').addEventListener('click', () => {
+      const mode = document.getElementById('learnStructType').value;
+      if (!lItems.length) { document.getElementById('learnStructMsg').textContent = 'Nothing to remove.'; return; }
+      const rem = mode === 'stack' ? lItems.pop() : lItems.shift();
+      renderLStruct();
+      document.getElementById('learnStructMsg').textContent = `Removed "${rem}" from ${mode.toUpperCase()}.`;
     });
-    document.getElementById('structSortBtn').addEventListener('click', () => {
-      items.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
-      renderStruct();
-      document.getElementById('structLog').textContent = 'Sorted elements.';
+    document.getElementById('learnStructSort').addEventListener('click', () => {
+      lItems.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+      renderLStruct();
+      document.getElementById('learnStructMsg').textContent = 'Sorted elements in ascending order.';
     });
-    renderStruct();
+    renderLStruct();
 
     // Unit IV Offset Calc
-    document.getElementById('calcOffsetBtn').addEventListener('click', () => {
-      const base = parseInt(document.getElementById('baseByte').value, 10) || 0;
-      const size = Math.max(1, parseInt(document.getElementById('recBytes').value, 10) || 32);
-      const idx = Math.max(0, parseInt(document.getElementById('relIdx').value, 10) || 0);
+    document.getElementById('lCalcBtn').addEventListener('click', () => {
+      const base = parseInt(document.getElementById('lBase').value, 10) || 0;
+      const size = Math.max(1, parseInt(document.getElementById('lRecSize').value, 10) || 48);
+      const idx = Math.max(0, parseInt(document.getElementById('lIdx').value, 10) || 0);
       const addr = base + idx * size;
-      document.getElementById('offsetOut').innerHTML =
-        `Address = <code>${base} + (${idx} × ${size}) = ${addr}</code> bytes`;
+      document.getElementById('lCalcOut').innerHTML =
+        `Relative Byte Address = <code>${base} + (${idx} × ${size}) = ${addr}</code> bytes from start.`;
     });
 
-    // Exam Quiz
-    const qs = [
+    // Exam Prep Quiz
+    const examQs = [
       {
-        q: 'What extra pointer does a Doubly Linked List node store compared to a Singly Linked List node?',
-        opts: ['A pointer to the root', 'A prev pointer to the preceding node', 'Two child pointers', 'An index offset'],
-        ans: 1,
-        why: 'Doubly linked list nodes maintain both prev and next pointers.'
+        q: 'Which concept separates logical operations (like push/pop) from how data is stored in memory?',
+        opts: ['Abstract Data Type (ADT)', 'Fixed-length record', 'Adjacency matrix', 'Sequential file'],
+        ans: 0,
+        why: 'An ADT specifies behavior/operations independently of its physical data structure.'
       },
       {
-        q: 'In a Complete Binary Tree, how are levels and nodes filled?',
+        q: 'In a Doubly Linked List, what is the role of the prev pointer?',
         opts: [
-          'Every node has either 0 or 2 children',
-          'All levels are full except possibly the last, which is filled left-to-right',
-          'Only leaf nodes have values',
-          'Left children are always greater than right children'
+          'Points to the previous node for backward traversal and link updates',
+          'Points to the root of a binary tree',
+          'Stores file byte offsets',
+          'Replaces the next pointer in a queue'
         ],
+        ans: 0,
+        why: 'Each doubly linked node links to both prev and next neighbors.'
+      },
+      {
+        q: 'Which tree traversal visits Left subtree, then Root, then Right subtree?',
+        opts: ['Pre-order', 'In-order', 'Post-order', 'Level-order only'],
         ans: 1,
-        why: 'Complete binary trees fill level-by-level from left to right (0/2 children defines a full binary tree).'
+        why: 'In-order is Left → Root → Right (giving sorted values for a BST).'
       },
       {
-        q: 'Which traversal of an expression tree yields Postfix (Reverse Polish) notation?',
-        opts: ['Pre-order', 'In-order', 'Post-order', 'Breadth-first'],
-        ans: 2,
-        why: 'Post-order visits left, right, then root operator—matching postfix notation.'
-      },
-      {
-        q: 'Which file organization accesses records via relative position / address calculation without reading from byte 0?',
-        opts: ['Sequential only', 'Relative / Random', 'Plain text log', 'LIFO buffer'],
+        q: 'Which traversal uses a Queue to explore a graph level by level?',
+        opts: ['Depth-First Search (DFS)', 'Breadth-First Search (BFS)', 'Post-order traversal', 'Direct addressing'],
         ans: 1,
-        why: 'Relative/random organization computes or looks up the record position directly.'
+        why: 'BFS uses a FIFO queue to visit vertices in order of distance/layers.'
       },
       {
-        q: 'Which management decision level focuses on long-term direction and competitive advantage?',
+        q: 'Why can fixed-length records support direct/relative record addressing easily?',
+        opts: [
+          'Every record occupies the same number of bytes',
+          'They never need an input/output mode',
+          'They compress text automatically',
+          'They require no index or offset math'
+        ],
+        ans: 0,
+        why: 'Uniform record size lets you compute exact byte positions via offset math.'
+      },
+      {
+        q: 'Which decision level focuses on long-term direction and competitive advantage?',
         opts: ['Operational', 'Tactical', 'Strategic', 'Syntax level'],
         ans: 2,
         why: 'Strategic decisions set long-range organizational direction.'
-      },
-      {
-        q: 'Which data structure is used to implement Breadth-First Search (BFS)?',
-        opts: ['Queue', 'Stack', 'Fixed record file', 'Primitive int'],
-        ans: 0,
-        why: 'BFS uses a FIFO queue to explore nodes level by level.'
       }
     ];
 
-    let correctCount = 0;
-    const answered = new Array(qs.length).fill(false);
-    const quizBox = document.getElementById('quizBox');
+    let score = 0;
+    const state = new Array(examQs.length).fill(null);
+    const quizContainer = document.getElementById('examQuizContainer');
 
-    qs.forEach((item, i) => {
-      const card = document.createElement('div');
-      card.className = 'quiz-q';
-      card.innerHTML = `<div><strong>Q${i + 1}.</strong> ${item.q}</div>`;
-      const opts = document.createElement('div');
-      opts.className = 'quiz-options';
-      const fb = document.createElement('div');
-      fb.className = 'feedback';
+    function renderExamQuiz() {
+      quizContainer.innerHTML = '';
+      score = 0;
+      state.fill(null);
+      document.getElementById('examScoreText').textContent = `Score: 0 / ${examQs.length}`;
 
-      item.opts.forEach((o, idx) => {
-        const b = document.createElement('button');
-        b.className = 'opt-btn';
-        b.textContent = o;
-        b.addEventListener('click', () => {
-          opts.querySelectorAll('.opt-btn').forEach(btn => btn.classList.remove('correct', 'wrong'));
-          const wasCorrect = answered[i] === 'right';
-          if (idx === item.ans) {
-            b.classList.add('correct');
-            if (!wasCorrect) correctCount++;
-            answered[i] = 'right';
-            fb.innerHTML = `<span style="color:var(--success);font-weight:700;">Correct:</span> ${item.why}`;
-          } else {
-            b.classList.add('wrong');
-            opts.children[item.ans].classList.add('correct');
-            if (wasCorrect) correctCount--;
-            answered[i] = 'wrong';
-            fb.innerHTML = `<span style="color:var(--danger);font-weight:700;">Incorrect:</span> ${item.why}`;
-          }
-          document.getElementById('quizScorePill').textContent = `Quiz: ${correctCount} / ${qs.length}`;
+      examQs.forEach((item, i) => {
+        const card = document.createElement('div');
+        card.className = 'quiz-q';
+        card.innerHTML = `<div><strong>Q${i + 1}.</strong> ${item.q}</div>`;
+        const opts = document.createElement('div');
+        opts.className = 'quiz-options';
+        const fb = document.createElement('div');
+        fb.className = 'feedback';
+
+        item.opts.forEach((label, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'opt-btn';
+          btn.textContent = label;
+          btn.addEventListener('click', () => {
+            opts.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+            if (state[i] === 'right') score--;
+            if (idx === item.ans) {
+              btn.classList.add('correct');
+              state[i] = 'right';
+              score++;
+              fb.innerHTML = `<span style="color:var(--success);font-weight:700;">Correct!</span> ${item.why}`;
+            } else {
+              btn.classList.add('wrong');
+              opts.children[item.ans].classList.add('correct');
+              state[i] = 'wrong';
+              fb.innerHTML = `<span style="color:var(--danger);font-weight:700;">Not quite.</span> ${item.why}`;
+            }
+            document.getElementById('examScoreText').textContent = `Score: ${score} / ${examQs.length}`;
+          });
+          opts.appendChild(btn);
         });
-        opts.appendChild(b);
-      });
 
-      card.appendChild(opts);
-      card.appendChild(fb);
-      quizBox.appendChild(card);
-    });
+        card.appendChild(opts);
+        card.appendChild(fb);
+        quizContainer.appendChild(card);
+      });
+    }
+
+    document.getElementById('resetExamBtn').addEventListener('click', renderExamQuiz);
+    renderExamQuiz();
   </script>
 </body>
 </html>
